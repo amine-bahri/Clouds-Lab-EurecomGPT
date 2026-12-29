@@ -25,7 +25,7 @@ Gemini CLI 0.74.1, in Cloud Shell. policy.json is translated to ~/.gemini/polici
 deliberately withheld — and why that one. (~50 words)
 
 <!--answer:agent_identity-->
-agent-operator has the 10 roles listed in Task 1, plus read access to the bucket and the Docker image, which Terraform needed. I did not give it projectIamAdmin, because with it the agent could give itself any role.
+agent-operator has the 10 roles listed in Task 1, plus read access to the bucket and the Docker image, which Terraform needed. I removed both after the destroy. I did not give it projectIamAdmin, because with it the agent could give itself any role.
 <!--/answer-->
 
 **Your boundary, in one paragraph.** Which faults you found in the agent's draft policy and
