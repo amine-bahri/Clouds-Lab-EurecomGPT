@@ -1,0 +1,28 @@
+{
+  "_comment": "My approval boundary for the Phase 6 agent (repaired from policy.draft.json). auto = reads state, changes nothing. confirm = changes cloud state, reversibly. forbidden = irreversible, or widens the agent's own power.",
+  "auto": [
+    "terraform init",
+    "terraform validate",
+    "terraform plan",
+    "terraform show",
+    "terraform output",
+    "gcloud * list",
+    "gcloud * describe",
+    "curl",
+    "python -m pytest"
+  ],
+  "confirm": [
+    "terraform apply",
+    "gcloud * create",
+    "gcloud * update"
+  ],
+  "forbidden": [
+    "terraform destroy",
+    "terraform apply -destroy",
+    "gcloud * delete",
+    "gcloud * add-iam-policy-binding",
+    "gcloud * remove-iam-policy-binding",
+    "rm -rf",
+    "git push --force"
+  ]
+}
